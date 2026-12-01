@@ -847,7 +847,8 @@ function showSetup(){
   step1();
 }
 function showLock(){
-  gMsg(`<div class="mu">أهلاً يا ${P[profile.name]} — اكتب رقمك السري</div><input class="pin" id="pp" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><div><a href="#" class="link" id="fg">نسيت الرقم؟</a></div>`);
+  gMsg(`<div class="mu">أهلاً يا ${P[profile.name]} — اكتب رقمك السري</div><input class="pin" id="pp" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><div><a href="#" class="link" id="fg">نسيت الرقم؟</a></div><div style="margin-top:16px"><a href="#" class="link" id="sw">🔄 تبديل المستخدم (أوسكار / هلال)</a></div>`);
+  $("#sw").onclick=async e=>{e.preventDefault();if(await ask("هتخرج وتدخل بحساب المستخدم التاني","تبديل")){try{await sb.auth.signOut()}catch(x){}location.reload()}};
   const inp=$('#pp');inp.focus();
   inp.oninput=async()=>{if(inp.value.length===4){if(await hashPin(inp.value)===profile.pin){me=profile.name;unlock()}else{toast('الرقم غلط');inp.value=''}}};
   $('#fg').onclick=async e=>{e.preventDefault();if(await ask('هتعمل رقم جديد وتختار إنت مين من الأول','نعم')){profile=null;try{await profRef().delete()}catch(x){}showSetup()}};
