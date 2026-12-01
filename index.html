@@ -278,7 +278,7 @@ function promptText(label){
 function ask(msg,ok){
   return new Promise(res=>{
     const w=document.createElement('div');w.id='askw';
-    w.innerHTML=`<div class="bg" style="z-index:70"><div class="sh"><h2>${esc(msg)}</h2><div class="acts"><button class="btn dng" id="yy">${esc(ok||'تأكيد')}</button><button class="btn sec" id="nn">إلغاء</button></div></div></div>`;
+    w.innerHTML=`<div class="bg" style="z-index:95"><div class="sh"><h2>${esc(msg)}</h2><div class="acts"><button class="btn dng" id="yy">${esc(ok||'تأكيد')}</button><button class="btn sec" id="nn">إلغاء</button></div></div></div>`;
     document.body.appendChild(w);const done=v=>{w.remove();res(v)};
     w.querySelector('#yy').onclick=()=>done(true);w.querySelector('#nn').onclick=()=>done(false);
   });
